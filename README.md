@@ -152,6 +152,29 @@ library(DNMB)
 run_DNMB()
 ```
 
+## Tested environment, install time and demo
+
+- **Tested on:** macOS 27.2 on an Apple M5 Pro (15 cores, 48 GB RAM), R 4.6.1, DNMB 1.0.5.
+- **Typical install time:** about 1–2 minutes with `devtools::install_github("JAEYOONSUNG/DNMB")` (binary CRAN/Bioconductor packages).
+- **Demo data:** a small example GenBank file is bundled with the package (`inst/extdata/examples/annot.gbk`).
+- **Demo run** (core pipeline only, external annotation modules switched off):
+
+```r
+library(DNMB)
+dir.create("DNMB_demo"); setwd("DNMB_demo")
+file.copy(system.file("extdata", "examples", "annot.gbk", package = "DNMB"), ".")
+run_DNMB(module_dbCAN = FALSE, module_MEROPS = FALSE, module_CLEAN = FALSE, module_PAZy = FALSE,
+         module_GapMind = FALSE, module_DefenseFinder = FALSE, module_dbAPIS = FALSE,
+         module_AcrFinder = FALSE, module_Promotech = FALSE, module_mRNAcal = FALSE,
+         module_DefenseFinder_antidefense = FALSE, module_PADLOC = FALSE,
+         module_DefensePredictor = FALSE, module_REBASEfinder = FALSE, module_ISelement = FALSE,
+         module_Prophage = FALSE, module_PhiSpy = FALSE, module_VirSorter2 = FALSE,
+         module_PIDE = FALSE, module_EggNOG = FALSE, module_InterProScan = FALSE)
+```
+
+- **Expected output:** `annot_total.xlsx`, `annot.faa` and a `visualizations/` folder in the working directory.
+- **Expected run time:** under 1 minute (about 15 seconds). A run with all external modules takes several hours per genome; see [DNMBsuite](https://github.com/JAEYOONSUNG/DNMBsuite).
+
 ## Run via Docker
 
 The published image `ghcr.io/jaeyoonsung/dnmbsuite:latest` bundles every
